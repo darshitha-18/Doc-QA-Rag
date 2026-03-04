@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DocMind — RAG Q&A</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">⬡</div>
+      <span class="brand-name">DocMind</span>
+    </div>
+
+    <div class="section-label">Documents</div>
+
+    <!-- Drop zone -->
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="file-input" accept=".pdf" multiple/>
+      <div class="drop-icon">↑</div>
+      <div class="drop-text">Drop PDFs or <span class="drop-link">browse</span></div>
+    </div>
+
+    <!-- Queued (pending upload) -->
+    <div id="queue-section" style="display:none">
+      <div class="section-label" style="margin-top:14px;">Queued</div>
+      <div id="queue-list"></div>
+      <button class="btn-primary" id="upload-btn" type="button">Upload All</button>
+    </div>
+
+    <!-- Status -->
+    <div id="status-box" class="status-box"></div>
+
+    <!-- Indexed docs -->
+    <div class="section-label" style="margin-top:16px;">Indexed</div>
+    <div id="indexed-list">
+      <div class="empty-hint">No documents yet</div>
+    </div>
+
+  </aside>
+
+  <!-- ── Chat ── -->
+  <main class="chat">
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">⬡</div>
+        <h2>Ask your documents anything</h2>
+        <p>Upload PDFs on the left, then start asking questions.</p>
+      </div>
+    </div>
+
+    <div class="chat-bar">
+      <textarea id="question-input" rows="1" placeholder="Ask a question…"></textarea>
+      <button id="send-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
